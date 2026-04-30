@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #06060f;
+  --color-bg2: #0d0d1a;
+  --color-surface: #111122;
+  --color-accent: #7c6af5;
+  --color-accent2: #a78bfa;
+  --color-accent3: #38bdf8;
+  --color-text: #e8e8f0;
+  --color-text-muted: #8888aa;
+  --color-border: rgba(124, 106, 245, 0.2);
+  --font-main: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+html {
+  overflow-x: hidden;
+  /* Offset for fixed navbar (72px) so sections aren't hidden under it */
+  scroll-padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Restore default cursor on touch/stylus — custom cursor is hidden there */
+@media (pointer: coarse) {
+  body { cursor: auto; }
+  a, button, [role="button"], label, [data-cursor-hover] { cursor: pointer; }
+}
+
+/* Text inputs always show I-beam so caret position is visible, even with custom cursor */
+input[type="text"],
+input[type="email"],
+input[type="search"],
+textarea {
+  cursor: text;
+}
+
+#app {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(124, 106, 245, 0.4);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+
+/* ============================================================
+   Layout containment — isolate section reflows for performance
+   NOTE: #works is excluded — its modal uses position:fixed which
+   must be relative to the viewport, not a contain:layout boundary
+   ============================================================ */
+#hero, #career, #about, #skills, #contact {
+  contain: layout style;
+}
+
+/* ============================================================
+   Focus-visible — keyboard navigation accessibility
+   ============================================================ */
+:focus { outline: none; }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   prefers-reduced-motion — disable decorative animations
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Reveal all clip-path hidden elements immediately */
+  [style*="clip-path"],
+  .section-heading,
+  .section-label,
+  .tl-heading,
+  .tl-label,
+  .about-heading,
+  .about-label,
+  .skill-heading,
+  .skill-label,
+  .works-heading,
+  .works-label,
+  .contact-heading,
+  .contact-label,
+  .contact-sub,
+  .about-photo-wrap,
+  .about-bio,
+  .info-row,
+  .achievement-card,
+  .tl-item,
+  .skill-card,
+  .tab-btn,
+  .filter-btn,
+  .work-card,
+  .contact-info-card,
+  .contact-form-wrap {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   Marquee strip (used between sections in App.vue)
+   ============================================================ */
+.marquee-strip {
+  overflow: hidden;
+  border-top: 1px solid rgba(124, 106, 245, 0.1);
+  border-bottom: 1px solid rgba(124, 106, 245, 0.1);
+  padding: 14px 0;
+  background: rgba(124, 106, 245, 0.03);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 0;
+  white-space: nowrap;
+  animation: marquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 32px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.marquee-sep {
+  color: var(--color-accent2);
+  opacity: 0.5;
+  font-size: 0.5rem;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
